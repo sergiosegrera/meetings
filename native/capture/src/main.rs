@@ -5,13 +5,15 @@
 //! stderr: one "<track>\t<message>" line when a track fails ("" when it recovers)
 //!
 //! `capture transcribe <folder> <model> <projector>` turns speech into text instead, and
-//! `capture diarize <library> <model>` tells speakers apart.
+//! `capture diarize <library> <model>` tells speakers apart. `capture permissions [track]`
+//! prints what the app may record, after asking for that track.
 //!
 //! In every case it ends when stdin closes, so nothing outlives the app, even if it crashes.
 
 mod diarize;
 mod echo;
 mod library;
+mod permissions;
 mod resample;
 mod transcribe;
 
@@ -202,6 +204,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some((first, [library, model])) if first == "diarize" => diarize::run(library, model)?,
         Some((first, [folder, model, projector])) if first == "transcribe" => {
             transcribe::run(folder, model, projector)?
+        }
+        Some((first, rest)) if first == "permissions" => {
+            permissions::run(rest.first().map(String::as_str))?
         }
         _ => record()?,
     }

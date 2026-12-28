@@ -21,7 +21,7 @@ bun run setup
 bun run dev
 ```
 
-The first time, it asks for your name and downloads the speech models (580 MB). macOS asks for the microphone and the system audio when you first record.
+The first time, it asks for your name and downloads the speech models (580 MB). It also asks macOS for the microphone and the system audio.
 
 Windows is planned. The code allows for it, but nobody has run it there yet.
 
@@ -72,6 +72,19 @@ bun run replay them.wav [me.wav]   # audio files instead of a recording, needs f
 ```
 
 `bun run setup` pins llama.cpp and NeMo-Speech.cpp to exact releases. `transcribe.rs` and `diarize.rs` mirror their C headers, so check those when you change a version.
+
+### Release
+
+`bun run build` makes `artifacts/macos-arm64-Meetings.dmg`. Other Macs block it unless it is signed and notarized, which happens when these are set:
+
+```sh
+export ELECTROBUN_DEVELOPER_ID="Developer ID Application: Your Name (TEAMID)"
+export ELECTROBUN_TEAMID="TEAMID"
+export ELECTROBUN_APPLEID="you@example.com"
+export ELECTROBUN_APPLEIDPASS="xxxx-xxxx-xxxx-xxxx"   # an app-specific password
+```
+
+The app icon is `icon.svg`. After changing it, run `bun scripts/icon.ts`.
 
 ## License
 

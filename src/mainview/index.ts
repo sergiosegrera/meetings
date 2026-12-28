@@ -1,5 +1,5 @@
 import { Electroview } from "electrobun/view";
-import { type AppRPC, type Chunk, clock, nameOf, type Names, type Setup, speakerOf, type State, type Track, type Transcript } from "../shared/types";
+import { type Access, type AppRPC, type Chunk, clock, nameOf, type Names, type Setup, speakerOf, type State, type Track, type Transcript } from "../shared/types";
 
 const get = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const transcript = get("transcript");
@@ -11,6 +11,7 @@ const levels: number[] = Array(24).fill(0);
 const bars = levels.map(() => document.createElement("span"));
 get("levels").append(...bars);
 
+const SOURCES: Record<Track, string> = { me: "microphone", them: "system audio" };
 let state: State = { phase: "idle", startedAt: null, endedAt: null, warning: null };
 let startedAt: number | null = null;
 let names: Names = {};
@@ -30,6 +31,7 @@ function showSetup(setup: Setup | null) {
 	record.hidden = setup !== null;
 	showEmpty();
 	if (!setup) return;
+	for (const track of ["me", "them"] as const) showPermission(track, setup.permissions[track]);
 	const megabytes = (bytes: number) => Math.round(bytes / 1e6);
 	const downloading = setup.done !== null;
 	get("continue").hidden = downloading;
@@ -41,6 +43,16 @@ function showSetup(setup: Setup | null) {
 		? `Downloading the speech models: ${megabytes(setup.done!)} of ${megabytes(setup.bytes)} MB`
 		: (setup.error ??
 			(setup.bytes ? `This downloads the speech models once, ${megabytes(setup.bytes)} MB.` : ""));
+}
+
+function showPermission(track: Track, access: Access) {
+	const row = get(`allow-${track}`);
+	row.hidden = access === "unknown";
+	row.querySelector("span")!.hidden = access !== "granted";
+	const button = row.querySelector("button")!;
+	button.hidden = access === "granted";
+	button.textContent = access === "denied" ? "Open Settings" : "Allow";
+	button.ariaLabel = `${button.textContent}: ${SOURCES[track]}`;
 }
 
 function showState(next: State) {
@@ -217,6 +229,9 @@ get("setup").addEventListener("submit", (event) => {
 	event.preventDefault();
 	rpc.send.setUp({ name: get<HTMLInputElement>("name").value });
 });
+for (const track of ["me", "them"] as const) {
+	get(`allow-${track}`).querySelector("button")!.addEventListener("click", () => rpc.send.allow(track));
+}
 get("open").addEventListener("click", () => rpc.send.openFile());
 copy.addEventListener("click", async () => {
 	if (!(await rpc.request.copy())) return;

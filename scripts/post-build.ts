@@ -1,4 +1,4 @@
-/** Adds the system audio permission text, which Electrobun's config has no field for. */
+/** Adds the texts of the permission questions, which Electrobun's config has no field for. */
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
