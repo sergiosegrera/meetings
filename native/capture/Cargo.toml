@@ -1,0 +1,15 @@
+[package]
+name = "capture"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# Pinned past 0.18.2: that release records a headset's own mic instead of the
+# system audio when one device has both an input and an output.
+cpal = { git = "https://github.com/RustAudio/cpal", rev = "371bcadeaae13d0f8f05a78da10f324c745fa83c" }
+libloading = "0.8"
+sonora = "0.3.0"
+
+[profile.release]
+strip = true

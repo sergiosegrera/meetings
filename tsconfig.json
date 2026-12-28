@@ -1,0 +1,48 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"useDefineForClassFields": true,
+		"module": "ESNext",
+		"resolveJsonModule": true,
+		"allowJs": true,
+		"isolatedModules": true,
+		"moduleDetection": "force",
+		"noEmit": true,
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"moduleResolution": "bundler",
+		"noUncheckedIndexedAccess": true,
+		"types": [
+			"bun"
+		],
+		"lib": [
+			"ESNext",
+			"DOM",
+			"DOM.Iterable"
+		],
+		"paths": {
+			"electrobun": [
+				"./.hutch/devkit/api/sdks/main/index.ts"
+			],
+			"electrobun/main": [
+				"./.hutch/devkit/api/sdks/main/index.ts"
+			],
+			"electrobun/view": [
+				"./.hutch/devkit/api/browser/index.ts"
+			]
+		},
+		"skipLibCheck": true
+	},
+	"include": [
+		"src",
+		"scripts",
+		"*.config.ts"
+	],
+	"exclude": [
+		"node_modules",
+		"build",
+		"vendor"
+	]
+}

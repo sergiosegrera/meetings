@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Meetings</title>
+		<link rel="stylesheet" href="index.css" />
+	</head>
+	<body>
+		<header class="electrobun-webkit-app-region-drag">
+			<span id="dot" hidden></span>
+			<time id="time"></time>
+			<div id="levels" aria-hidden="true" hidden></div>
+			<div id="actions" class="electrobun-webkit-app-region-no-drag">
+				<button id="copy" hidden>Copy</button>
+				<button id="open" hidden>Open file</button>
+				<button id="record" class="primary">Start</button>
+			</div>
+		</header>
+		<form id="setup" hidden>
+			<h1>Welcome to Meetings</h1>
+			<p>Records both sides of a call and writes down who said what. Everything stays on this computer.</p>
+			<label for="name">Your name</label>
+			<input id="name" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Me" />
+			<button id="continue" class="primary">Continue</button>
+			<progress id="progress" max="1" aria-label="Download" hidden></progress>
+			<p id="note" role="status"></p>
+		</form>
+		<p id="warning" role="alert" hidden></p>
+		<main id="transcript" aria-live="polite"></main>
+		<p id="empty"></p>
+		<script type="module" src="index.js"></script>
+	</body>
+</html>
