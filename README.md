@@ -13,7 +13,7 @@ A menu bar app that records your calls and writes down who said what, live. Ever
 
 ## Install
 
-There is no ready-made app yet, so you build it yourself. You need a Mac with Apple Silicon and macOS 14.6 or later, [Bun](https://bun.sh), [Rust](https://rustup.rs) and the Xcode Command Line Tools.
+There is no ready-made app yet, so you build it yourself. You need a Mac with Apple Silicon and macOS 14.6 or later, [Bun](https://bun.sh) 1.5 or later, [Rust](https://rustup.rs) and the Xcode Command Line Tools.
 
 ```sh
 bun install
