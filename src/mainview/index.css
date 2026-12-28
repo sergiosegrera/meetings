@@ -145,6 +145,25 @@ button:disabled {
 #name:focus-visible {
 	outline: 2px solid var(--muted-foreground);
 }
+#permissions {
+	padding: 0.25rem 0;
+	list-style: none;
+}
+#permissions li {
+	display: flex;
+	align-items: center;
+	height: 2.25rem;
+}
+#permissions span,
+#permissions button {
+	margin-left: auto;
+}
+#permissions span {
+	color: var(--muted-foreground);
+}
+#permissions button {
+	background: var(--muted);
+}
 #continue {
 	height: 2.25rem;
 	margin-top: 0.25rem;

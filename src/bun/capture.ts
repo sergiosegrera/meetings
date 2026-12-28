@@ -1,6 +1,7 @@
 import type { Track } from "../shared/types";
 
-const TRACKS: Track[] = ["me", "them"];
+/** In the order the helper numbers them. */
+export const TRACKS: Track[] = ["me", "them"];
 const HEADER = 5;
 
 export interface CaptureHandlers {

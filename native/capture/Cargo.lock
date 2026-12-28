@@ -85,8 +85,10 @@ dependencies = [
 name = "capture"
 version = "0.1.0"
 dependencies = [
+ "block2",
  "cpal",
  "libloading",
+ "objc2-core-foundation",
  "sonora",
 ]
 

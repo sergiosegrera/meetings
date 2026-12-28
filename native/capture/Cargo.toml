@@ -11,5 +11,9 @@ cpal = { git = "https://github.com/RustAudio/cpal", rev = "371bcadeaae13d0f8f05a
 libloading = "0.8"
 sonora = "0.3.0"
 
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2-core-foundation = "0.3"
+
 [profile.release]
 strip = true

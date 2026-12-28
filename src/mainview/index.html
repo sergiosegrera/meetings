@@ -21,6 +21,10 @@
 			<p>Records both sides of a call and writes down who said what. Everything stays on this computer.</p>
 			<label for="name">Your name</label>
 			<input id="name" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Me" />
+			<ul id="permissions">
+				<li id="allow-me">Microphone <span>Allowed</span><button type="button">Allow</button></li>
+				<li id="allow-them">System audio <span>Allowed</span><button type="button">Allow</button></li>
+			</ul>
 			<button id="continue" class="primary">Continue</button>
 			<progress id="progress" max="1" aria-label="Download" hidden></progress>
 			<p id="note" role="status"></p>

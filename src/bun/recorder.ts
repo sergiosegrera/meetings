@@ -1,9 +1,10 @@
 import type { Chunk, State, Track, Transcript } from "../shared/types";
 import { loudness, SAMPLE_RATE } from "./audio";
-import { Capture } from "./capture";
+import { Capture, TRACKS } from "./capture";
 import { Diarizer } from "./diarizer";
 import { Meeting } from "./meeting";
 import { capturePath, diarizerPaths, MEETINGS, transcriberPaths } from "./paths";
+import type { SystemPermissions } from "./permissions";
 import { cleanName, readSettings, writeSettings } from "./settings";
 import { Transcriber } from "./transcriber";
 
@@ -35,6 +36,7 @@ export class Recorder {
 
 	constructor(
 		private readonly bin: string,
+		private readonly permissions: SystemPermissions,
 		private readonly events: RecorderEvents,
 	) {
 		this.transcriber = new Transcriber(transcriberPaths(bin));
@@ -93,6 +95,7 @@ export class Recorder {
 			},
 		});
 		this.phase = "recording";
+		void this.checkPermissions(this.capture);
 		// Also runs if the helper stops by itself, so what was recorded is kept.
 		this.finished = this.capture.done
 			.catch((error) => console.error("capture failed:", error))
@@ -104,6 +107,16 @@ export class Recorder {
 	stop(): Promise<void> {
 		this.capture?.stop();
 		return this.finished;
+	}
+
+	/** Without permission there is only silence, which could also be a quiet call. */
+	private async checkPermissions(capture: Capture) {
+		const permissions = await this.permissions.read();
+		if (this.capture !== capture) return;
+		for (const track of TRACKS) {
+			if (permissions[track] === "denied") this.problems[track] ??= "allow it in System Settings.";
+		}
+		this.changed();
 	}
 
 	private async finish() {

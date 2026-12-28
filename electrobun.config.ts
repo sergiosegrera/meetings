@@ -1,5 +1,8 @@
 import type { ElectrobunConfig } from "electrobun";
 
+/** Without a certificate the app is still built, but other Macs block it. See the README. */
+const signed = Boolean(process.env.ELECTROBUN_DEVELOPER_ID);
+
 export default {
 	app: {
 		name: "Meetings",
@@ -19,9 +22,12 @@ export default {
 		},
 		mac: {
 			bundleCEF: false,
-			entitlements: {
-				"com.apple.security.device.audio-input": "Meetings transcribes what you say.",
-			},
+			icons: "icon.iconset",
+			// The other mode unpacks itself on first launch, from an app without the permission texts.
+			bundleMode: "expanded",
+			codesign: signed,
+			notarize: signed,
+			entitlements: { "com.apple.security.device.audio-input": true },
 		},
 		win: { bundleCEF: false },
 	},

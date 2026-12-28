@@ -2,12 +2,16 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import Electrobun, { BrowserView, BrowserWindow, PATHS, Tray, Utils } from "electrobun/main";
 import type { AppRPC, State } from "../shared/types";
-import { MEETINGS } from "./paths";
+import { capturePath, MEETINGS } from "./paths";
 import { Onboarding } from "./onboarding";
+import { SystemPermissions } from "./permissions";
 import { Recorder } from "./recorder";
 import { readSettings } from "./settings";
 
-const recorder = new Recorder(join(PATHS.RESOURCES_FOLDER, "app", "bin"), {
+const bin = join(PATHS.RESOURCES_FOLDER, "app", "bin");
+const permissions = new SystemPermissions(capturePath(bin));
+
+const recorder = new Recorder(bin, permissions, {
 	onState: (state) => {
 		updateTray(state);
 		rpc?.send.state(state);
@@ -18,7 +22,7 @@ const recorder = new Recorder(join(PATHS.RESOURCES_FOLDER, "app", "bin"), {
 	onLevel: (level) => rpc?.send.level(level),
 });
 
-const onboarding = new Onboarding((setup) => rpc?.send.setup(setup));
+const onboarding = new Onboarding(permissions, (setup) => rpc?.send.setup(setup));
 
 const defineRPC = () =>
 	BrowserView.defineRPC<AppRPC>({
@@ -37,6 +41,7 @@ const defineRPC = () =>
 			},
 			messages: {
 				setUp: ({ name }) => void onboarding.finish(name),
+				allow: (track) => void onboarding.allow(track),
 				start: () => start(),
 				stop: () => void recorder.stop(),
 				rename: ({ speaker, name }) => recorder.rename(speaker, name),

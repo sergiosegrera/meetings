@@ -46,13 +46,18 @@ export interface State {
 	warning: string | null;
 }
 
-/** The first run, until your name is set and the models are there. */
+/** "ask" is not decided yet, and "unknown" is when macOS doesn't tell. */
+export type Access = "granted" | "denied" | "ask" | "unknown";
+export type Permissions = Record<Track, Access>;
+
+/** The first run, until your name is set, the permissions are asked and the models are there. */
 export interface Setup {
 	/** What there is to download. */
 	bytes: number;
 	/** How much of it is there, or null if it isn't downloading. */
 	done: number | null;
 	error: string | null;
+	permissions: Permissions;
 }
 
 export type AppRPC = {
@@ -66,6 +71,8 @@ export type AppRPC = {
 		};
 		messages: {
 			setUp: { name: string };
+			/** Asks for the permission, or opens System Settings if it was denied. */
+			allow: Track;
 			start: undefined;
 			stop: undefined;
 			openFile: undefined;
