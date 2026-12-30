@@ -29,7 +29,7 @@ Windows is planned. The code allows for it, but nobody has run it there yet.
 
 ## Use
 
-Start and stop from the menu bar. Closing the window doesn't stop the recording.
+Start and stop from the menu bar, or with ⌃⌥R from any app. Closing the window doesn't stop the recording.
 
 <img src="docs/menu.png" width="500" alt="The menu: Stop Recording, Show Transcript, Open Recordings Folder, Quit">
 

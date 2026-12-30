@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Empty, Note } from "@/components/ui/feedback";
 import { LevelBars, TranscriptLine } from "@/components/ui/meetings";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Sounds } from "@/components/ui/sound";
 import { clock, nameOf, speakerOf } from "../shared/types";
 import { Setup } from "./setup";
 import { rpc, useView } from "./store";
@@ -11,6 +12,7 @@ export function App() {
   const { setup, state } = useView();
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
+      <Sounds />
       <Header />
       {state.warning && (
         <div role="alert" className="px-4 pb-2 text-xs leading-5">
@@ -56,9 +58,18 @@ function Header() {
             </Button>
           </>
         )}
+        {/* One width in every state, so nothing beside it moves. */}
         {!setup && (
-          <Button disabled={state.phase === "finishing"} onClick={() => (recording ? rpc.send.stop() : rpc.send.start())}>
-            {recording ? "Stop" : state.phase === "finishing" ? "Finishing…" : "Start"}
+          <Button
+            className="w-18"
+            data-sound={recording ? undefined : "record"}
+            loading={state.phase === "finishing"}
+            onClick={() => {
+              if (recording) rpc.send.stop();
+              else if (state.phase === "idle") rpc.send.start();
+            }}
+          >
+            {state.phase === "idle" ? "Start" : "Stop"}
           </Button>
         )}
       </div>
