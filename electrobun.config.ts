@@ -13,10 +13,20 @@ export default {
 	build: {
 		mainProcess: "bun",
 		bun: { entrypoint: "src/bun/index.ts" },
-		views: { mainview: { entrypoint: "src/mainview/index.ts" } },
+		views: {
+			mainview: {
+				entrypoint: "src/mainview/index.tsx",
+				minify: true,
+				// React's development build is several times the size.
+				define: { "process.env.NODE_ENV": '"production"' },
+			},
+		},
 		copy: {
 			"src/mainview/index.html": "views/mainview/index.html",
-			"src/mainview/index.css": "views/mainview/index.css",
+			// Next to the page, so that url() means the same from the stylesheet and from a style.
+			"vendor/css/globals.css": "views/mainview/globals.css",
+			"vendor/css/files": "views/mainview/files",
+			"src/mainview/illustrations": "views/mainview/illustrations",
 			assets: "views/assets",
 			"vendor/bin": "bin",
 		},
@@ -31,5 +41,5 @@ export default {
 		},
 		win: { bundleCEF: false },
 	},
-	scripts: { postBuild: "scripts/post-build.ts" },
+	scripts: { preBuild: "scripts/css.ts", postBuild: "scripts/post-build.ts" },
 } satisfies ElectrobunConfig;

@@ -1,0 +1,94 @@
+/* The design tokens. Same names and values as the Theme variables in design-system.fig. */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#ffffff, #000000);
+  --foreground: light-dark(#0a0a0a, #ffffff);
+  --muted: light-dark(#f4f4f5, #141414);
+  --card: light-dark(#f0f0f0, #1c1c1c);
+  --muted-foreground: light-dark(#6b6b6b, #8a8a8a);
+  --border: light-dark(#e4e4e7, #262626);
+  --destructive: light-dark(#d92d2d, #ff5c5c);
+  --warning: light-dark(#d97706, #f59e0b);
+  --brand: light-dark(#0008ed, #0008ed);
+  --on-brand: light-dark(#ffffff, #ffffff);
+  --on-destructive: light-dark(#ffffff, #ffffff);
+  --hover: light-dark(#0a0a0a0d, #ffffff0d);
+  --tint: light-dark(#d92d2d1a, #ff5c5c33);
+  --overlay: light-dark(#00000033, #00000099);
+  --thumb: light-dark(#ffffff, #8a8a8a);
+  --popover: light-dark(#f4f4f5, #1c1c1c);
+  --sheet: light-dark(#ffffff, #1c1c1c);
+  --paper: #ffffff;
+  --paper-line: #d4d4d8;
+  --ink: #171717;
+  --ink-soft: #525252;
+  --accent-red: light-dark(#e82c2c, #e55561);
+  --accent-orange: light-dark(#ee6c00, #ee6c00);
+  --accent-yellow: light-dark(#d4a106, #e2b86b);
+  --accent-green: light-dark(#50a14f, #8ebd6b);
+  --accent-cyan: light-dark(#0184bc, #48b0bd);
+  --accent-blue: light-dark(#4078f2, #4fa6ed);
+  --accent-purple: light-dark(#a626a4, #bf68d9);
+  --tint-orange: light-dark(#ee6c001f, #ee6c002e);
+  --tint-blue: light-dark(#4078f21f, #4fa6ed2e);
+  --tint-green: light-dark(#50a14f1f, #8ebd6b2e);
+  --tint-purple: light-dark(#a626a41f, #bf68d92e);
+  --tint-red: light-dark(#d92d2d1a, #ff5c5c2e);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-background: var(--background);
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-on-destructive: var(--on-destructive);
+  --color-hover: var(--hover);
+  --color-tint: var(--tint);
+  --color-overlay: var(--overlay);
+  --color-thumb: var(--thumb);
+  --color-popover: var(--popover);
+  --color-sheet: var(--sheet);
+  --color-accent-red: var(--accent-red);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-green: var(--accent-green);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-purple: var(--accent-purple);
+  --color-tint-orange: var(--tint-orange);
+  --color-tint-blue: var(--tint-blue);
+  --color-tint-green: var(--tint-green);
+  --color-tint-purple: var(--tint-purple);
+  --color-tint-red: var(--tint-red);
+  --text-xxs: 10px;
+  --text-xxs--line-height: 14px;
+  --radius-sm: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --shadow-float: 0 1px 2px #0000000f, 0 4px 16px #00000014;
+  --shadow-side: -8px 0 24px #0000000d;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-fragment), ui-monospace, monospace;
+}

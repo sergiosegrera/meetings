@@ -1,0 +1,31 @@
+{
+  "jsPlugins": ["@shadcn/lint"],
+  "settings": {
+    "shadcn": {
+      "note": "Design rules: https://design.a5o.dev/llms.txt"
+    }
+  },
+  "rules": {
+    "shadcn/no-restyle": [
+      "error",
+      {
+        "allow": ["layout"],
+        "contracts": [{ "pattern": "^ScrollArea$", "allow": ["layout", "spacing"] }],
+        "message": {
+          "spacing": "\"{{className}}\" changes the spacing of <{{component}}>. Use a size instead (controls are 28, 32 or 36), or put space around it with margin here or gap on the parent.",
+          "color": "\"{{className}}\" recolors <{{component}}>. Use a variant, or put the fill on a wrapper. Accent colors are for content, not controls.",
+          "default": "\"{{className}}\" restyles <{{component}}>. Use a variant or size, or change the component itself."
+        }
+      }
+    ],
+    "shadcn/no-raw-colors": ["error", { "message": "\"{{className}}\" is not a theme color. The interface is black, white and grey; use a theme token." }],
+    "shadcn/no-arbitrary-values": ["error", { "allow": ["layout"] }],
+    "shadcn/no-unknown-classes": "error",
+    "shadcn/require-static-classes": "error",
+    "shadcn/no-inline-styles": "warn"
+  },
+  "overrides": [
+    { "files": ["**/components/ui/**"], "rules": { "shadcn/no-restyle": "off" } },
+    { "files": ["**/components/ui/book.tsx"], "rules": { "shadcn/no-arbitrary-values": "off" } }
+  ]
+}

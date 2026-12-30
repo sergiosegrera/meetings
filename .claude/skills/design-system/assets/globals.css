@@ -1,0 +1,157 @@
+@layer ui-sdk;
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* The page stops at its ends instead of bouncing past them. A framed screen still passes the wheel on. */
+html:not([data-framed]),
+html:not([data-framed]) body {
+  overscroll-behavior: none;
+}
+
+/* No native scrollbars. ScrollArea draws its own thumb. */
+* {
+  scrollbar-width: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  /* Everything that does something on a click. */
+  :is(button, summary, select, [role="button"], [role="option"], [role^="menuitem"], [role="tab"], [role="radio"], [role="checkbox"], [role="switch"], [role="treeitem"], label:has([role="radio"], [role="checkbox"], [role="switch"], [type="radio"], [type="checkbox"]), [type="checkbox"], [type="radio"], [type="file"]):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+  /* Bare links get corners too. A radius class still wins. */
+  :where(a:focus-visible) {
+    border-radius: var(--radius-sm);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent-blue) 28%, transparent);
+  }
+}
+
+/* The blinking line where the next character goes, in a field that draws its own. */
+@theme {
+  --animate-caret: caret 1s step-end infinite;
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+/* Money, counts, dates and times. */
+@utility numeric {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.025em;
+}
+
+/* On touch screens, a control that looks small still takes a tap across at least 44px.
+   It needs a position of its own, like `relative`. */
+@utility touch-target {
+  @media (pointer: coarse) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: min(0px, calc(50% - 22px));
+    }
+  }
+}
+
+/* Holding a control to read its tip must not select text or open the browser's own menu. */
+@media (pointer: coarse) {
+  [data-hold] {
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* A sheet carries on past the bottom edge, so dragging it up never shows where it ends. */
+@utility sheet-bleed {
+  /* Copies of the sheet's own shape, closer together than the shortest sheet is tall. */
+  box-shadow:
+    0 48px 0 var(--sheet),
+    0 96px 0 var(--sheet),
+    0 144px 0 var(--sheet),
+    0 192px 0 var(--sheet),
+    0 240px 0 var(--sheet),
+    0 288px 0 var(--sheet),
+    0 336px 0 var(--sheet),
+    0 384px 0 var(--sheet),
+    var(--shadow-float);
+}
+
+/* Chart tooltips, styled like the other tooltips. */
+#vg-tooltip-element {
+  visibility: hidden;
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  border-radius: 8px;
+  background: var(--foreground);
+  color: var(--background);
+  padding: 4px 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+#vg-tooltip-element.visible {
+  visibility: visible;
+}
+
+#vg-tooltip-element td {
+  padding: 0;
+}
+
+#vg-tooltip-element td.key {
+  text-transform: capitalize;
+  padding-right: 12px;
+  opacity: 0.6;
+}
+
+#vg-tooltip-element td.value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fades only the edges that have more content past them. */
+[data-slot="scroll-area-viewport"].fade {
+  --scroll-area-overflow-y-start: inherit;
+  --scroll-area-overflow-y-end: inherit;
+  --scroll-area-overflow-x-start: inherit;
+  --scroll-area-overflow-x-end: inherit;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 min(32px, var(--scroll-area-overflow-y-start, 0px)), #000 calc(100% - min(32px, var(--scroll-area-overflow-y-end, 0px))), transparent),
+    linear-gradient(to right, transparent, #000 min(32px, var(--scroll-area-overflow-x-start, 0px)), #000 calc(100% - min(32px, var(--scroll-area-overflow-x-end, 0px))), transparent);
+  mask-composite: intersect;
+}
+
+[data-slot="drawer-backdrop"],
+[data-slot="dialog-backdrop"] {
+  background: var(--overlay);
+}
+
+/* The dialog's dimming fades with it. A drawer fades its own. */
+[data-slot="dialog-backdrop"] {
+  transition: opacity 150ms ease-out;
+}
+
+[data-slot="dialog-backdrop"]:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+/* The overview hero takes the window, less enough for the components below to show. */
+@utility hero-height {
+  min-height: max(28rem, calc(100svh - 17rem));
+}

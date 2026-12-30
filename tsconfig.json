@@ -23,6 +23,9 @@
 			"DOM.Iterable"
 		],
 		"paths": {
+			"@/*": [
+				"./src/mainview/*"
+			],
 			"electrobun": [
 				"./.hutch/devkit/api/sdks/main/index.ts"
 			],
@@ -33,6 +36,7 @@
 				"./.hutch/devkit/api/browser/index.ts"
 			]
 		},
+		"jsx": "react-jsx",
 		"skipLibCheck": true
 	},
 	"include": [

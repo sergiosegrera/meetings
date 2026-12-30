@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "design-system": {
+      "commit": "9258e682a4c1a42671ee8411a733709e8f0a189b",
+      "computedHash": "b341546492844023cc5648b16b91a97f476a0113f569628a79405ab6b8717743",
+      "skillPath": "skills/design-system/SKILL.md",
+      "source": "sergiosegrera/design-system",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

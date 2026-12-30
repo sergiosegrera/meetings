@@ -4,17 +4,36 @@
 	"version": "0.1.0",
 	"license": "MIT",
 	"type": "module",
-	"engines": { "bun": ">=1.5" },
+	"engines": {
+		"bun": ">=1.5"
+	},
 	"scripts": {
 		"setup": "bun scripts/setup.ts",
 		"dev": "electrobun dev",
 		"build": "electrobun build --env=stable",
+		"lint": "oxlint src scripts electrobun.config.ts",
 		"replay": "bun scripts/replay.ts",
 		"test": "bun test src && cargo test --release --manifest-path native/capture/Cargo.toml",
 		"typecheck": "electrobun prepare && bun check"
 	},
 	"devDependencies": {
+		"@shadcn/lint": "^0.2.5",
+		"@tailwindcss/cli": "^4.3.5",
 		"@types/bun": "^1.4.5",
-		"electrobun": "2.0.8"
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"electrobun": "2.0.8",
+		"oxlint": "^1.100.0",
+		"tailwindcss": "^4.3.5"
+	},
+	"dependencies": {
+		"@fontsource-variable/inter": "^6.0.2",
+		"@fontsource-variable/newsreader": "^6.0.3",
+		"@fontsource/fragment-mono": "^6.0.1",
+		"@ui-sdk/core": "^0.1.0-beta.26",
+		"@ui-sdk/react": "^0.1.0-beta.26",
+		"lucide-react": "^1.97.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
 	}
 }

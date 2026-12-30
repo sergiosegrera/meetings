@@ -61,6 +61,8 @@ The app is written in TypeScript with [Electrobun](https://electrobun.dev). A sm
 2. **Transcribe** with [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano), through the [llama.cpp](https://github.com/ggml-org/llama.cpp) library.
 3. **Tell speakers apart** with [Nemotron 3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization), through the [NeMo-Speech.cpp](https://github.com/NVIDIA/NeMo-Speech.cpp) library.
 
+The window is React and Tailwind, with components from the [a5o design system](https://design.a5o.dev) in `src/mainview/components/ui`. Run `bun run lint` after changing it.
+
 In `src/bun`, `segmenter.ts` cuts each track at its pauses, and `meeting.ts` turns the pieces into chunks and saves them as they come in.
 
 ## Develop
